@@ -17,8 +17,75 @@ Modify your function to allocate space for the trimmed string! What is the diffe
 
 
 #include <stdio.h>
+#include <stdlib.h>
 
-int main(){
+void trim(const char *input, char *output) {
 
-return 0;
+    const char *start = input;
+    while (*start != '\0' && *start == ' ') {
+        start++;
+    }
+
+    const char *end = start;
+    while (*end != '\0') {
+        end++;
+    }
+    end--;
+    while (end >= start && *end == ' ') {
+        end--;
+    }
+
+    int len = 0;
+    if(end >= start) {
+        len = end - start + 1;
+    }
+    for(int i = 0; i < len; i++) {
+        output[i] = start[i];
+    }
+    output[len] = '\0';
+}
+// -------------------------------------------------------------------------------- 
+
+char *trim_malloc(const char *input) {
+    if (input == NULL) return NULL;
+    const char *start = input;
+    while (*start != '\0' && *start == ' ') {
+        start++;
+    }
+
+    const char *end = start;
+    while (*end != '\0') {
+        end++;
+    }
+    end--;
+    while (end >= start && *end == ' ') {
+        end--;
+    }
+
+    int len = 0;
+    if(end >= start) {
+        len = end - start + 1;
+    }
+    char *output = (char*) malloc((len + 1) * sizeof(char));
+    if(!output) {
+        return NULL;
+    }
+    for(int i = 0; i < len; i++) {
+        output[i] = start[i];
+    }
+    output[len] = '\0';
+    return output;
+
+}
+
+int main(void) {
+    char output[100];
+    trim("  Helloo   World   ", output);
+    printf("'%s'\n", output);
+    char *result = trim_malloc("  Helloo   World   ");
+    if(result) {
+        printf("'%s'\n", result);
+        free(result);
+    }
+    return 0;
 }

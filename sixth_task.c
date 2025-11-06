@@ -33,16 +33,33 @@ typedef struct {
     int status;
 } job;
 
+void printJoesJobs(job *jobs, int size) {
+    for(int i = 0; i < size; i ++) {
+        if(strcmp(jobs[i].name, "Joe") == 0) {
+            printf("%d\n", jobs[i].id);
+            printf("%s\n", jobs[i].name);
+            printf("%s\n", jobs[i].descr);
+            printf("%d\n", jobs[i].status);
+        }
+    }
+
+}
+
 int main () {
     FILE* infile;   // file handle
+    FILE* outfile;
     job* a;         // start address of the dynamic array    
     int N;          // number of elements in the dynamic array
     int i;          // auxiliary variable for loops
     
     // open file
     infile = fopen("jobs.txt","r");
+    outfile = fopen("jobs2.txt", "w");
     if (infile==NULL) {
         printf("Cannot open jobs.txt\n");
+        return 1;
+    } else if (outfile==NULL) {
+        printf("Cannot open jobs2.txt\n");
         return 1;
     }
     
@@ -57,7 +74,26 @@ int main () {
         a[i].descr[strlen(a[i].descr)-1] = '\0';
         fscanf(infile, "%d\n", &a[i].status);
     }
+
+    printJoesJobs(a,N);
+    // Change status of Joes jobs
+    for (i = 0; i < N; i++) {
+        if(strcmp(a[i].name, "Joe") == 0) {
+            a[i].status = 1;
+        }
+    }
+    // Save modified data in the new file
+    fprintf(outfile,"%d\n", N);
+    for (i = 0; i < N; i++) {
+        fprintf(outfile,"%d\n",a[i].id);
+        fprintf(outfile,"%s\n",a[i].name);
+        fprintf(outfile,"%s\n",a[i].descr);
+        fprintf(outfile,"%d\n",a[i].status);
+    }
+
+
     fclose(infile);
+    fclose(outfile);
  
     free(a);
     return 0;

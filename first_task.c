@@ -14,7 +14,11 @@ You can assume that the word is never longer than 99 characters.
 #include <stdio.h>
 
 int main(){
-
-
+  char word[100];
+  printf("Enter a word with max. 99 characters.\n");
+  scanf("%99s", word);
+  for (char *p = word; *p != '\0'; p++) {
+    printf("%c\n", *p);
+  }
   return 0;
 }

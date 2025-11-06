@@ -17,9 +17,30 @@ Detecting and handling the end of file properly is often a critical issue in a f
 
 
 #include <stdio.h>
+#include <ctype.h>
 
 int main(){
-
-
+  FILE * fpSource;
+  FILE * fpDest;
+  int statSource, statDest;
+  fpSource = fopen ( "lorem.txt" , "r");
+  fpDest = fopen ("output.txt", "w");
+  if ( fpSource == NULL || fpDest == NULL) {
+    printf("Failed to open at least one of the files.\n");
+    return 1;
+  }
+  char c;
+  while (fscanf(fpSource,"%c" , &c) == 1) {
+    if(c >= 'a' && c<= 'z') {
+      c = toupper(c);
+    }
+    fprintf(fpDest,"%c", c);
+  }
+  statSource = fclose(fpSource);
+  statDest = fclose(fpDest);
+  if ( statSource != 0 || statDest != 0){
+    printf("Failed to close one of the files properly.\n");
+    return 1;
+  } 
   return 0;
 }
